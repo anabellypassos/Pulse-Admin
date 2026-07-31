@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+/* Isso aqui define as cores que usamos nos componentes */
+@theme {
+  --color-background: #0B1020;
+  --color-surface: #131A2E;
+  --color-card: #1B233A;
+  --color-border: #2B3550;
+  --color-primary: #4F7CFF;
+  --color-secondary: #32D4FF;
+  --color-success: #22C55E;
+  --color-warning: #FACC15;
+  --color-danger: #EF4444;
+  
+  --color-text-main: #FFFFFF;
+  --color-text-secondary: #9CA3AF;
+
+  --font-sora: "Sora", sans-serif;
+  --font-inter: "Inter", sans-serif;
+}
+
+/* Configuração base para o fundo ficar escuro */
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text-main);
+    font-family: var(--font-inter);
+    margin: 0;
+  }
+}
