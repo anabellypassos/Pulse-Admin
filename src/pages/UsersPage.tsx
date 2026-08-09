@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useUsers, type UserProfile } from '@/hooks/useUsers';
 import { 
   User, 
@@ -14,7 +13,6 @@ import { toast } from 'sonner';
 
 export function UsersPage() {
   const { data: users, isLoading } = useUsers();
-  const [inviteOpen, setInviteOpen] = useState(false);
 
   const roleStyles: Record<string, string> = {
     admin: "bg-danger/10 text-danger border-danger/20",
@@ -24,7 +22,6 @@ export function UsersPage() {
 
   const handleInviteDemo = () => {
     toast.info("Convite por e-mail integrado ao Supabase Auth em breve.");
-    setInviteOpen(false);
   };
 
   if (isLoading) {
@@ -113,9 +110,8 @@ export function UsersPage() {
                     </td>
                     <td className="px-6 py-4 text-right">
                       <button 
-                        onClick={() => toast.info("Edição de cargo via modal futura")}
+                        onClick={() => toast.info("Edição de cargo em breve")}
                         className="p-2 text-text-secondary hover:text-white hover:bg-card rounded-lg transition-colors"
-                        title="Opções do usuário"
                       >
                         <MoreHorizontal size={18} />
                       </button>
@@ -124,16 +120,8 @@ export function UsersPage() {
                 ))
               ) : (
                 <tr>
-                  <td colSpan={4} className="px-6 py-16 text-center">
-                    <div className="max-w-xs mx-auto space-y-2">
-                      <div className="w-12 h-12 rounded-2xl bg-card border border-border flex items-center justify-center mx-auto text-text-secondary">
-                        <UsersIcon size={24} />
-                      </div>
-                      <p className="font-semibold text-text-main">Nenhum membro listado</p>
-                      <p className="text-xs text-text-secondary">
-                        Assim que novos usuários criarem conta no Auth do Supabase, aparecerão aqui.
-                      </p>
-                    </div>
+                  <td colSpan={4} className="px-6 py-16 text-center text-text-secondary italic">
+                    Nenhum membro encontrado.
                   </td>
                 </tr>
               )}
@@ -149,7 +137,7 @@ export function UsersPage() {
         <div className="space-y-1">
           <h4 className="text-sm font-bold text-text-main">Controle de Segurança RLS</h4>
           <p className="text-xs text-text-secondary leading-relaxed">
-            Apenas administradores podem alterar cargos ou remover membros. Os dados exibidos refletem a tabela <code className="text-primary font-mono bg-primary/5 px-1.5 py-0.5 rounded">profiles</code> vinculada ao Supabase Auth.
+            Apenas administradores podem alterar cargos ou remover membros.
           </p>
         </div>
       </div>
