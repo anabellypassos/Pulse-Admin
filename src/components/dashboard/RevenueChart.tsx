@@ -1,30 +1,85 @@
-// src/components/dashboard/RevenueChart.tsx
-import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
+import { type FC } from 'react';
+import { 
+  AreaChart, 
+  Area, 
+  XAxis, 
+  YAxis, 
+  CartesianGrid, 
+  Tooltip, 
+  ResponsiveContainer 
+} from 'recharts';
 
-const data = [
-  { name: '12/05', value: 10000 },
-  { name: '13/05', value: 15000 },
-  // ... rest of data
-];
+interface RevenueChartProps {
+  customData?: {
+    name: string;
+    total: number;
+  }[];
+}
 
-export function RevenueChart() {
+export const RevenueChart: FC<RevenueChartProps> = ({ customData }) => {
+  // Dados de fallback caso o banco de dados esteja vazio
+  const defaultData = [{ name: 'Sem dados', total: 0 }];
+  
+  // Usamos os dados reais se existirem
+  const chartData = customData && customData.length > 0 ? customData : defaultData;
+
   return (
-    <div className="h-[300px] w-full bg-card p-6 rounded-xl border border-border">
-      <h3 className="text-text-main font-sora mb-4">Receita nos últimos 7 dias</h3>
+    <div className="bg-surface border border-border p-6 rounded-3xl h-[400px] w-full shadow-sm">
+      <div className="flex justify-between items-center mb-6">
+        <h3 className="text-lg font-bold font-sora text-text-main text-white">Evolução de Receita</h3>
+        <span className="text-[10px] bg-primary/10 text-primary px-2 py-1 rounded uppercase font-bold tracking-wider">
+          Real-time
+        </span>
+      </div>
+
       <ResponsiveContainer width="100%" height="100%">
-        <AreaChart data={data}>
+        <AreaChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
           <defs>
-            <linearGradient id="colorValue" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id="colorTotal" x1="0" y1="0" x2="0" y2="1">
               <stop offset="5%" stopColor="#4F7CFF" stopOpacity={0.3}/>
               <stop offset="95%" stopColor="#4F7CFF" stopOpacity={0}/>
             </linearGradient>
           </defs>
-          <XAxis dataKey="name" stroke="#9CA3AF" fontSize={12} />
-          <YAxis stroke="#9CA3AF" fontSize={12} />
-          <Tooltip contentStyle={{ backgroundColor: '#131A2E', borderColor: '#2B3550' }} />
-          <Area type="monotone" dataKey="value" stroke="#4F7CFF" fillOpacity={1} fill="url(#colorValue)" />
+          
+          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#2B3550" />
+          
+          <XAxis 
+            dataKey="name" 
+            axisLine={false} 
+            tickLine={false} 
+            tick={{ fill: '#9CA3AF', fontSize: 12 }} 
+            dy={10}
+          />
+          
+          <YAxis 
+            axisLine={false} 
+            tickLine={false} 
+            tick={{ fill: '#9CA3AF', fontSize: 12 }} 
+          />
+          
+          <Tooltip 
+            contentStyle={{ 
+              backgroundColor: '#131A2E', 
+              border: '1px solid #2B3550', 
+              borderRadius: '12px' 
+            }}
+            itemStyle={{ color: '#4F7CFF' }}
+            formatter={(value: any) => 
+              new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(Number(value))
+            }
+          />
+
+          <Area 
+            type="monotone" 
+            dataKey="total" 
+            stroke="#4F7CFF" 
+            strokeWidth={3}
+            fillOpacity={1} 
+            fill="url(#colorTotal)" 
+            animationDuration={1500}
+          />
         </AreaChart>
       </ResponsiveContainer>
     </div>
   );
-}
+};

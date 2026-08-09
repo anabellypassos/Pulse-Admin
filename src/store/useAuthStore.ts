@@ -13,7 +13,7 @@ interface AuthState {
 }
 
 export const useAuthStore = create<AuthState>((set, get) => ({
-  user: { name: "Ana Silva", role: "admin" }, // Mock inicial
+  user: { name: "Ana Silva", role: "admin" }, 
   setUser: (user) => set({ user }),
   isAdmin: () => get().user?.role === 'admin',
 }));

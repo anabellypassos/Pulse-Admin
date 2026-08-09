@@ -54,7 +54,6 @@ export function ProductForm({ product, onClose, onSave }: Props) {
               <input 
                 type="number" 
                 step="0.01" 
-                // AQUI ESTÁ O SEGREDO: valueAsNumber: true
                 {...register('preco', { valueAsNumber: true })} 
                 className="w-full bg-card border border-border rounded-lg px-4 py-2 text-text-main" 
               />
@@ -64,7 +63,7 @@ export function ProductForm({ product, onClose, onSave }: Props) {
               <label className="text-sm text-text-secondary block mb-1">Estoque</label>
               <input 
                 type="number" 
-                // AQUI TAMBÉM: valueAsNumber: true
+                
                 {...register('estoque', { valueAsNumber: true })} 
                 className="w-full bg-card border border-border rounded-lg px-4 py-2 text-text-main" 
               />

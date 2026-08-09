@@ -1,13 +1,12 @@
 import axios from 'axios';
 
 export const api = axios.create({
-  baseURL: 'https://api.exemplo.com', // URL fictícia para o projeto
+  baseURL: 'https://api.exemplo.com', 
   headers: {
     'Content-Type': 'application/json',
   },
 });
 
-// Interceptor para logs de erro (Boa prática de engenharia)
 api.interceptors.response.use(
   (response) => response,
   (error) => {

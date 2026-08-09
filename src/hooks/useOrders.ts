@@ -1,27 +1,48 @@
-import { useQuery } from '@tanstack/react-query';
-import { api } from '@/services/api';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { supabase } from '@/lib/supabase';
 
-// Definindo a interface para o TypeScript (Nível Engenheiro)
 export interface Order {
-  id: string;
+  id?: string;
   cliente: string;
   produto: string;
   valor: number;
   status: 'Pago' | 'Pendente' | 'Cancelado';
-  data: string;
+  data?: string;
 }
 
 export function useOrders() {
-  return useQuery<Order[]>({
+  const queryClient = useQueryClient();
+
+  const query = useQuery({
     queryKey: ['orders'],
     queryFn: async () => {
-      // Simulação de chamada de API (Mock)
-      // Em produção, seria: const { data } = await api.get('/orders');
-      return [
-        { id: "#12458", cliente: "João Silva", produto: "Plano Pro", valor: 299, status: "Pago", data: "18/05/2024" },
-        { id: "#12457", cliente: "Maria Oliveira", produto: "Consultoria", valor: 599, status: "Pendente", data: "18/05/2024" },
-        { id: "#12456", cliente: "Carlos Santos", produto: "E-book UI/UX", valor: 49, status: "Pago", data: "17/05/2024" },
-      ] as Order[];
+      const { data, error } = await supabase.from('orders').select('*').order('data', { ascending: false });
+      if (error) throw error;
+      return data as Order[];
     },
   });
+
+  const addOrder = useMutation({
+    mutationFn: async (order: Order) => {
+      const { error } = await supabase.from('orders').insert([order]);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['orders'] });
+      queryClient.invalidateQueries({ queryKey: ['analytics-data'] });
+    },
+  });
+
+  const deleteOrder = useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.from('orders').delete().eq('id', id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['orders'] });
+      queryClient.invalidateQueries({ queryKey: ['analytics-data'] });
+    },
+  });
+
+  return { query, addOrder, deleteOrder };
 }

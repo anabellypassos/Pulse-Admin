@@ -1,47 +1,91 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { type Product } from '@/types/product'; 
-let mockProducts: Product[] = [
-  { id: '1', nome: 'Macbook Pro M3', categoria: 'Eletrônicos', preco: 15900, estoque: 10, status: 'Ativo' },
-  { id: '2', nome: 'iPhone 15 Pro', categoria: 'Eletrônicos', preco: 8900, estoque: 25, status: 'Ativo' },
-];
+import { supabase } from '@/lib/supabase';
+import { type Product } from '@/types/product';
+import { useEffect } from 'react';
 
 export function useProducts() {
   const queryClient = useQueryClient();
 
-  // READ
+  
+  useEffect(() => {
+    const channel = supabase
+      .channel('products-realtime')
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'products' },
+        () => {
+          queryClient.invalidateQueries({ queryKey: ['products'] });
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [queryClient]);
+
   const query = useQuery({
     queryKey: ['products'],
     queryFn: async () => {
-      // Dica de Engenheiro: Em um projeto real com backend, você usaria o import 'api' aqui:
-      // const response = await api.get('/products');
-      // return response.data;
-      return [...mockProducts];
+      const { data, error } = await supabase
+        .from('products')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) throw error;
+      return data as Product[];
     },
   });
 
-  // CREATE/UPDATE
   const saveMutation = useMutation({
-    mutationFn: async (data: Product) => {
-      if (data.id) {
-        mockProducts = mockProducts.map(p => p.id === data.id ? data : p);
+    mutationFn: async (product: Product) => {
+      if (product.id) {
+        // Lógica de UPDATE
+        const { error } = await supabase
+          .from('products')
+          .update({
+            nome: product.nome,
+            categoria: product.categoria,
+            preco: product.preco,
+            estoque: product.estoque,
+            status: product.status
+          })
+          .eq('id', product.id);
+        if (error) throw error;
       } else {
-        const newProduct = { 
-          ...data, 
-          id: Math.random().toString(36).substring(2, 9) 
-        };
-        mockProducts.push(newProduct);
+        const { error } = await supabase
+          .from('products')
+          .insert([{
+            nome: product.nome,
+            categoria: product.categoria,
+            preco: product.preco,
+            estoque: product.estoque,
+            status: product.status
+          }]);
+        if (error) throw error;
       }
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['products'] }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['products'] });
+    },
   });
 
-  // DELETE
   const deleteMutation = useMutation({
     mutationFn: async (id: string) => {
-      mockProducts = mockProducts.filter(p => p.id !== id);
+      const { error } = await supabase
+        .from('products')
+        .delete()
+        .eq('id', id);
+      if (error) throw error;
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['products'] }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['products'] });
+    },
   });
 
-  return { query, saveMutation, deleteMutation };
+  return { 
+    query, 
+    saveMutation, 
+    deleteMutation 
+  };
 }
