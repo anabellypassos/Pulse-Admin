@@ -1,9 +1,9 @@
 import { Sidebar } from "../layout/Sidebar";
-import { Search, Bell, Moon, User, Menu, LogOut } from "lucide-react";
+import {  Bell, Moon, User, Menu, LogOut } from "lucide-react";
 import { useUIStore } from "@/store/useUIStore";
 import { useProfile } from "@/hooks/useProfile";
 import { supabase } from "@/lib/supabase";
-import { Outlet, useLocation } from "react-router-dom";
+import { Outlet, } from "react-router-dom";
 import { cn } from "@/lib/utils";
 
 export function DashboardShell() {

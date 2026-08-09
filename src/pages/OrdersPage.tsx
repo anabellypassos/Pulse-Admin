@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { useOrders } from '@/hooks/useOrders';
-import { Plus, Trash2, Loader2, ShoppingCart, DollarSign } from 'lucide-react';
+import { Plus, Trash2, Loader2, ShoppingCart,  } from 'lucide-react';
 import { toast } from 'sonner';
 
 export function OrdersPage() {

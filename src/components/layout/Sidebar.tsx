@@ -1,8 +1,8 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import { 
   LayoutDashboard, BarChart3, Users, ShoppingCart, 
-  Package, DollarSign, FileText, Settings, Rocket, LogOut, X 
-} from "lucide-react"; // Adicionei o ícone X
+  Package, DollarSign, FileText, Rocket, LogOut, X 
+} from "lucide-react"; 
 import { cn } from "../../lib/utils";
 import { supabase } from "@/lib/supabase";
 import { toast } from "sonner";
