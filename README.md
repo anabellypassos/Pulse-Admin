@@ -1,75 +1,49 @@
-# React + TypeScript + Vite
+# 🚀 Pulse Admin - Dashboard Corporativo Real-time
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+![Status](https://img.shields.io/badge/Status-Conclu%C3%ADdo-success?style=for-the-badge)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)
 
-Currently, two official plugins are available:
+O **Pulse Admin** é uma plataforma de gestão administrativa de alto nível, desenvolvida com foco em performance, escalabilidade e design moderno. O sistema integra autenticação robusta, banco de dados relacional e atualizações em tempo real para simular um ambiente corporativo SaaS real.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## ✨ Funcionalidades Principais
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 🔒 Autenticação & Segurança
+- **Sistema de Auth Real:** Cadastro e Login integrados ao Supabase Auth.
+- **Segurança RLS (Row Level Security):** Proteção de dados no nível do banco de dados, garantindo que usuários acessem apenas o que lhes é permitido.
+- **Perfis Dinâmicos:** Criação automática de perfis de usuário via triggers no Postgres.
 
-## Expanding the ESLint configuration
+### 📊 Dashboard & Analytics
+- **Métricas em Tempo Real:** Faturamento, conversão e contagem de usuários atualizados via stream de dados.
+- **Gráficos Interativos:** Visualização de evolução de receita e distribuição de vendas usando **Recharts**.
+- **BI Integrado:** Inteligência de dados que processa automaticamente os pedidos do banco para gerar insights visuais.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### 📦 Gestão Completa (CRUD)
+- **Produtos:** Controle de estoque com busca inteligente e validação via **Zod**.
+- **Pedidos:** Registro de vendas com atualização instantânea nos gráficos de faturamento.
+- **Financeiro:** Gerenciador de fluxo de caixa com cálculos automáticos de saldo, entradas e saídas.
+- **Equipe:** Listagem e gestão de membros da plataforma.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### 📋 Relatórios
+- **Exportação CSV:** Geração de arquivos para auditoria externa.
+- **Impressão de PDF:** Layout otimizado para relatórios impressos profissionais.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 🛠️ Stack Tecnológica
 
-```
+| Camada | Tecnologia |
+| :--- | :--- |
+| **Frontend** | React 18 (Vite) + TypeScript |
+| **Estilização** | Tailwind CSS 4 + Framer Motion |
+| **Estado Global** | Zustand (UI) + TanStack Query v5 (Server State) |
+| **Backend / DB** | Supabase (PostgreSQL + Realtime) |
+| **Formulários** | React Hook Form + Validação Zod |
+| **Ícones** | Lucide React |
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
